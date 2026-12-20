@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice | Piano Learning</title>
+  <!-- Bootstrap provides the responsive page layout and navigation styles. -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <!-- This navbar matches the other pages and shows Practice as selected. -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-primary" href="index.html">Piano Learning</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="lessons.html">Lessons</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="practice.html">Practice</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="text-center mb-5">
+      <h1 class="fw-bold">Practice Piano</h1>
+      <p class="lead text-secondary mb-2">Play any key below, or use your computer keyboard.</p>
+      <p class="text-secondary mb-0">
+        Computer keys: <kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd>
+        <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd>
+        <span class="d-block small mt-1">These play C, C#, D, D#, E, F, F#, G, G#, A, A#, and B.</span>
+      </p>
+    </div>
+
+    <!-- Each button is one note; the black keys sit over the white keys. -->
+    <div class="piano-keyboard" id="pianoKeyboard" aria-label="One-octave piano keyboard">
+      <button class="piano-key white-key" type="button" data-note="C4" data-midi="60" aria-label="C, computer key A">C</button>
+      <button class="piano-key white-key" type="button" data-note="D4" data-midi="62" aria-label="D, computer key S">D</button>
+      <button class="piano-key white-key" type="button" data-note="E4" data-midi="64" aria-label="E, computer key D">E</button>
+      <button class="piano-key white-key" type="button" data-note="F4" data-midi="65" aria-label="F, computer key F">F</button>
+      <button class="piano-key white-key" type="button" data-note="G4" data-midi="67" aria-label="G, computer key G">G</button>
+      <button class="piano-key white-key" type="button" data-note="A4" data-midi="69" aria-label="A, computer key H">A</button>
+      <button class="piano-key white-key" type="button" data-note="B4" data-midi="71" aria-label="B, computer key J">B</button>
+
+      <button class="piano-key black-key" type="button" data-note="C#4" data-midi="61" aria-label="C sharp, computer key W">C#</button>
+      <button class="piano-key black-key" type="button" data-note="D#4" data-midi="63" aria-label="D sharp, computer key E">D#</button>
+      <button class="piano-key black-key" type="button" data-note="F#4" data-midi="66" aria-label="F sharp, computer key T">F#</button>
+      <button class="piano-key black-key" type="button" data-note="G#4" data-midi="68" aria-label="G sharp, computer key Y">G#</button>
+      <button class="piano-key black-key" type="button" data-note="A#4" data-midi="70" aria-label="A sharp, computer key U">A#</button>
+    </div>
+
+    <!-- A short explanation describes the sound and highlighting for beginners. -->
+    <section class="text-center mt-5">
+      <h2 class="h4">How it works</h2>
+      <p class="text-secondary col-lg-8 mx-auto">
+        Your browser makes each note with the Web Audio API, so no sound files are needed.
+        Hold a piano key or its matching computer key to hear the note and see the key light up.
+        Let go to stop the sound.
+      </p>
+    </section>
+  </main>
+
+  <!-- The footer is shared across the site's pages. -->
+  <footer class="site-footer mt-auto">
+    <div class="container text-center py-3">
+      <p class="mb-0">&copy; 2026 Piano Learning. Keep practicing and enjoy the music!</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JavaScript makes the small-screen navbar button work. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

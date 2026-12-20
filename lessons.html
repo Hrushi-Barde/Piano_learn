@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lessons | Piano Learning</title>
+  <!-- Bootstrap provides the responsive layout, accordion, badges and progress bar. -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <!-- The same navbar appears on every page so visitors can move around. -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-primary" href="index.html">Piano Learning</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="lessons.html">Lessons</a></li>
+          <li class="nav-item"><a class="nav-link" href="practice.html">Practice</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="text-center mb-4">
+      <h1 class="fw-bold">Piano Lessons</h1>
+      <p class="lead text-secondary">Begin with the basics and build your skills one step at a time.</p>
+    </div>
+
+    <!-- Progress tracker: fills up as lessons are marked complete (saved in the browser). -->
+    <div class="mb-4">
+      <div class="d-flex justify-content-between small text-secondary mb-1">
+        <span>Your progress</span>
+        <span id="progressText">0 of 5 lessons complete</span>
+      </div>
+      <div class="progress" role="progressbar" aria-label="Lessons completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressWrap">
+        <div class="progress-bar bg-success" id="progressBar" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="accordion" id="lessonsAccordion">
+
+      <!-- LESSON 1 -->
+      <div class="accordion-item" data-lesson="1">
+        <h2 class="accordion-header" id="lessonOneHeading">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse"
+            data-bs-target="#lessonOne" aria-expanded="true" aria-controls="lessonOne">
+            Lesson 1: Meet the Keyboard
+            <span class="badge text-bg-success lesson-meta">Beginner</span>
+            <span class="text-secondary lesson-meta">5 min</span>
+          </button>
+        </h2>
+        <div id="lessonOne" class="accordion-collapse collapse show"
+          aria-labelledby="lessonOneHeading" data-bs-parent="#lessonsAccordion">
+          <div class="accordion-body">
+            <p><strong>Goal:</strong> find every C on the keyboard.</p>
+            <ol>
+              <li>Look at the black keys. They come in groups of two and three.</li>
+              <li>Find a group of two black keys.</li>
+              <li>The white key just to the left of that group is C.</li>
+            </ol>
+            <!-- Click the keys to hear them. The C keys are highlighted. -->
+            <div class="mini-piano" data-highlight="0,12" aria-label="Mini piano. C keys are highlighted."></div>
+            <div class="alert alert-info py-2 small">
+              <strong>Tip:</strong> Click the keys above to hear them. The highlighted keys are both C, one octave apart.
+            </div>
+
+            <div class="quiz border rounded p-3 mb-3" data-answer="C">
+              <p class="mb-2 fw-semibold">Quick check: which white key sits just left of a group of two black keys?</p>
+              <button class="btn btn-outline-primary btn-sm me-1" type="button">C</button>
+              <button class="btn btn-outline-primary btn-sm me-1" type="button">F</button>
+              <button class="btn btn-outline-primary btn-sm" type="button">G</button>
+              <span class="quiz-feedback ms-2 small" aria-live="polite"></span>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input lesson-done" type="checkbox" id="done1" data-lesson="1">
+              <label class="form-check-label" for="done1">Mark Lesson 1 as complete</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LESSON 2 -->
+      <div class="accordion-item" data-lesson="2">
+        <h2 class="accordion-header" id="lessonTwoHeading">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#lessonTwo" aria-expanded="false" aria-controls="lessonTwo">
+            Lesson 2: Notes C to B
+            <span class="badge text-bg-success lesson-meta">Beginner</span>
+            <span class="text-secondary lesson-meta">8 min</span>
+          </button>
+        </h2>
+        <div id="lessonTwo" class="accordion-collapse collapse"
+          aria-labelledby="lessonTwoHeading" data-bs-parent="#lessonsAccordion">
+          <div class="accordion-body">
+            <p><strong>Goal:</strong> name the seven white-key notes in order.</p>
+            <ol>
+              <li>The white keys are named C, D, E, F, G, A, B.</li>
+              <li>After B, the pattern starts again at C.</li>
+              <li>Press each key slowly and say its letter out loud.</li>
+            </ol>
+            <div class="mini-piano" aria-label="Mini piano with note names"></div>
+            <div class="alert alert-info py-2 small">
+              <strong>Memory trick:</strong> "Every Good Boy Does Fine" is for reading music later. For now, try
+              "Can Dogs Eat Fish? Get A Banana!" to remember C D E F G A B.
+            </div>
+
+            <div class="quiz border rounded p-3 mb-3" data-answer="C">
+              <p class="mb-2 fw-semibold">Quick check: which note comes right after B?</p>
+              <button class="btn btn-outline-primary btn-sm me-1" type="button">A</button>
+              <button class="btn btn-outline-primary btn-sm me-1" type="button">C</button>
+              <button class="btn btn-outline-primary btn-sm" type="button">H</button>
+              <span class="quiz-feedback ms-2 small" aria-live="polite"></span>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input lesson-done" type="checkbox" id="done2" data-lesson="2">
+              <label class="form-check-label" for="done2">Mark Lesson 2 as complete</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LESSON 3 -->
+      <div class="accordion-item" data-lesson="3">
+        <h2 class="accordion-header" id="lessonThreeHeading">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#lessonThree" aria-expanded="false" aria-controls="lessonThree">
+            Lesson 3: Your First Scale
+            <span class="badge text-bg-warning lesson-meta">Easy</span>
+            <span class="text-secondary lesson-meta">10 min</span>
+          </button>
+        </h2>
+        <div id="lessonThree" class="accordion-collapse collapse"
+          aria-labelledby="lessonThreeHeading" data-bs-parent="#lessonsAccordion">
+          <div class="accordion-body">
+            <p><strong>Goal:</strong> play the C major scale up and back down.</p>
+            <ol>
+              <li>Press <em>Listen</em> to hear the scale and watch the keys light up.</li>
+              <li>Play C, D, E, F, G, A, B, then the next C, one note at a time.</li>
+              <li>When you feel comfortable, play the notes back down.</li>
+            </ol>
+            <div class="mini-piano" id="scalePiano" aria-label="Mini piano for the C major scale"></div>
+            <div class="text-center mb-3">
+              <button class="btn btn-primary btn-sm play-btn" type="button" data-target="scalePiano"
+                data-notes="0,2,4,5,7,9,11,12" data-mode="seq">Listen to the scale</button>
+            </div>
+
+            <div class="quiz border rounded p-3 mb-3" data-answer="7">
+              <p class="mb-2 fw-semibold">Quick check: how many different letters are in the C major scale?</p>
+              <button class="btn btn-outline-primary btn-sm me-1" type="button">5</button>
+              <button class="btn btn-outline-primary btn-sm me-1" type="button">7</button>
+              <button class="btn btn-outline-primary btn-sm" type="button">12</button>
+              <span class="quiz-feedback ms-2 small" aria-live="polite"></span>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input lesson-done" type="checkbox" id="done3" data-lesson="3">
+              <label class="form-check-label" for="done3">Mark Lesson 3 as complete</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LESSON 4 (new) -->
+      <div class="accordion-item" data-lesson="4">
+        <h2 class="accordion-header" id="lessonFourHeading">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#lessonFour" aria-expanded="false" aria-controls="lessonFour">
+            Lesson 4: Your First Chord
+            <span class="badge text-bg-danger lesson-meta">Challenge</span>
+            <span class="text-secondary lesson-meta">10 min</span>
+          </button>
+        </h2>
+        <div id="lessonFour" class="accordion-collapse collapse"
+          aria-labelledby="lessonFourHeading" data-bs-parent="#lessonsAccordion">
+          <div class="accordion-body">
+            <p><strong>Goal:</strong> play the C major chord, three notes at the same time.</p>
+            <ol>
+              <li>A chord is two or more notes played together.</li>
+              <li>The C major chord uses C, E and G.</li>
+              <li>Skip one white key between each note, then press all three together.</li>
+            </ol>
+            <div class="mini-piano" id="chordPiano" data-highlight="0,4,7" aria-label="Mini piano. C, E and G are highlighted."></div>
+            <div class="text-center mb-3">
+              <button class="btn btn-primary btn-sm play-btn" type="button" data-target="chordPiano"
+                data-notes="0,4,7" data-mode="chord">Hear the chord</button>
+            </div>
+
+            <div class="quiz border rounded p-3 mb-3" data-answer="C-E-G">
+              <p class="mb-2 fw-semibold">Quick check: which notes make a C major chord?</p>
+              <button class="btn btn-outline-primary btn-sm me-1" type="button">C-D-E</button>
+              <button class="btn btn-outline-primary btn-sm me-1" type="button">C-E-G</button>
+              <button class="btn btn-outline-primary btn-sm" type="button">C-F-A</button>
+              <span class="quiz-feedback ms-2 small" aria-live="polite"></span>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input lesson-done" type="checkbox" id="done4" data-lesson="4">
+              <label class="form-check-label" for="done4">Mark Lesson 4 as complete</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LESSON 5 (new): note names, ear-training quiz and metronome -->
+      <div class="accordion-item" data-lesson="5">
+        <h2 class="accordion-header" id="lessonFiveHeading">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#lessonFive" aria-expanded="false" aria-controls="lessonFive">
+            Lesson 5: Ear Training and Rhythm
+            <span class="badge text-bg-danger lesson-meta">Challenge</span>
+            <span class="text-secondary lesson-meta">15 min</span>
+          </button>
+        </h2>
+        <div id="lessonFive" class="accordion-collapse collapse"
+          aria-labelledby="lessonFiveHeading" data-bs-parent="#lessonsAccordion">
+          <div class="accordion-body">
+            <p><strong>Goal:</strong> recognise notes by name and by ear, and keep a steady beat.</p>
+
+            <!-- Part 1: note name shown when a key is pressed -->
+            <h3 class="h6 fw-bold mt-3">Part 1: See the note name</h3>
+            <p class="mb-2">Press any key. Its name appears below the keyboard.</p>
+            <div class="mini-piano" data-display="noteOut" aria-label="Mini piano that shows the note name"></div>
+            <div class="note-display" id="noteOut" aria-live="polite">Press a key</div>
+
+            <!-- Part 2: "Which note is this?" quiz with a score -->
+            <h3 class="h6 fw-bold mt-4">Part 2: Which note is this?</h3>
+            <p class="mb-2">Listen to the note, then pick its name.</p>
+            <div class="note-quiz border rounded p-3 mb-3" id="noteQuiz">
+              <div class="mb-3">
+                <button class="btn btn-primary btn-sm me-1" type="button" id="nqPlay">Play a note</button>
+                <button class="btn btn-outline-secondary btn-sm" type="button" id="nqReplay">Hear it again</button>
+              </div>
+              <div class="mb-3" id="nqAnswers">
+                <button class="btn btn-outline-primary btn-sm me-1 mb-1" type="button" data-note="C">C</button>
+                <button class="btn btn-outline-primary btn-sm me-1 mb-1" type="button" data-note="D">D</button>
+                <button class="btn btn-outline-primary btn-sm me-1 mb-1" type="button" data-note="E">E</button>
+                <button class="btn btn-outline-primary btn-sm me-1 mb-1" type="button" data-note="F">F</button>
+                <button class="btn btn-outline-primary btn-sm me-1 mb-1" type="button" data-note="G">G</button>
+                <button class="btn btn-outline-primary btn-sm me-1 mb-1" type="button" data-note="A">A</button>
+                <button class="btn btn-outline-primary btn-sm mb-1" type="button" data-note="B">B</button>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="small" id="nqFeedback" aria-live="polite">Press "Play a note" to start.</span>
+                <span>
+                  <strong id="nqScore">Score: 0 / 0</strong>
+                  <button class="btn btn-link btn-sm" type="button" id="nqReset">Reset</button>
+                </span>
+              </div>
+            </div>
+
+            <!-- Part 3: metronome -->
+            <h3 class="h6 fw-bold mt-4">Part 3: Keep the beat</h3>
+            <p class="mb-2">A metronome clicks at a steady speed. The orange dot is beat one of four.</p>
+            <div class="border rounded p-3 mb-3 text-center">
+              <div class="metro-beats mb-3" aria-hidden="true">
+                <span class="beat-dot"></span><span class="beat-dot"></span><span class="beat-dot"></span><span class="beat-dot"></span>
+              </div>
+              <label for="bpmRange" class="form-label mb-1">Speed: <strong id="bpmLabel">80</strong> beats per minute</label>
+              <input type="range" class="form-range mb-2" id="bpmRange" min="40" max="200" value="80">
+              <button class="btn btn-primary btn-sm" type="button" id="metroStart">Start</button>
+            </div>
+
+            <div class="alert alert-info py-2 small">
+              <strong>Tip:</strong> Start at 60 to 80 beats per minute. Play one note on every click, then speed up slowly.
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input lesson-done" type="checkbox" id="done5" data-lesson="5">
+              <label class="form-check-label" for="done5">Mark Lesson 5 as complete</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+           
+
+    <p class="text-center mt-4">
+      <a class="btn btn-success" href="practice.html">Ready to practice? Open the keyboard</a>
+    </p>
+  </main>
+
+  <!-- The footer is shared across the site's pages. -->
+  <footer class="site-footer mt-auto">
+    <div class="container text-center py-3">
+      <p class="mb-0">&copy; 2026 Piano Learning. Keep practicing and enjoy the music!</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap's JavaScript powers the accordion and mobile navbar. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

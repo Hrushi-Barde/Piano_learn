@@ -1,0 +1,167 @@
+/* Add comfortable spacing above and below each page section. */
+.page-section {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  scroll-margin-top: 1rem;
+}
+
+/* Smoothly scroll to a section when a navbar link is selected. */
+html {
+  scroll-behavior: smooth;
+}
+/* Keep the footer at the bottom on pages with only a little content. */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Give the welcome area a little extra space and a soft background. */
+.hero-section {
+  padding: 5rem 1rem;
+  background-color: #b7c3da;
+}
+
+/* Use one comfortable width for the contact form on large screens. */
+.contact-form {
+  max-width: 640px;
+}
+
+/* Separate the footer visually from the main page content. */
+.site-footer {
+  color: #5c6470;
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+}
+
+/* Put the seven white keys in one row and place black keys above them. */
+.piano-keyboard {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 760px;
+  height: clamp(190px, 42vw, 280px);
+  margin: 0 auto;
+  user-select: none;
+  touch-action: none;
+}
+
+.piano-key {
+  cursor: pointer;
+  touch-action: none;
+}
+
+.white-key {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 0 0.75rem;
+  color: #343a40;
+  background: linear-gradient(#fff 85%, #f1f1f1);
+  border: 1px solid #343a40;
+  border-radius: 0 0 5px 5px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.black-key {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  width: 9%;
+  height: 62%;
+  padding: 0 0 0.5rem;
+  color: #fff;
+  background: linear-gradient(#343a40, #111);
+  border: 1px solid #111;
+  border-radius: 0 0 4px 4px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform: translateX(-50%);
+}
+
+.black-key[data-note="C#4"] { left: 14.2857%; }
+.black-key[data-note="D#4"] { left: 28.5714%; }
+.black-key[data-note="F#4"] { left: 57.1428%; }
+.black-key[data-note="G#4"] { left: 71.4285%; }
+.black-key[data-note="A#4"] { left: 85.7142%; }
+
+.white-key.is-active {
+  background: #b6d4fe;
+  box-shadow: inset 0 0 0 3px #0d6efd;
+}
+
+.black-key.is-active {
+  background: #0d6efd;
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+.piano-key:focus-visible {
+  outline: 3px solid #fd7e14;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .white-key,
+  .black-key {
+    font-size: 0.75rem;
+  }
+}
+
+
+
+/* ===== Lessons page: mini piano keyboard ===== */
+.mini-piano { position: relative; height: 150px; max-width: 480px; margin: 1rem auto; user-select: none; }
+.mini-piano .key { position: absolute; cursor: pointer; transition: background .1s, transform .1s; }
+.mini-piano .white { top: 0; width: 12.5%; height: 100%; background: #fff; border: 1px solid #343a40;
+  border-radius: 0 0 6px 6px; display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 8px; font-size: .8rem; color: #6c757d; }
+.mini-piano .black { top: 0; width: 7%; height: 60%; background: #212529; border-radius: 0 0 4px 4px; z-index: 2; }
+.mini-piano .white.hl { background: #cfe2ff; color: #052c65; font-weight: 600; }
+.mini-piano .white.pressed { background: #ffe69c; transform: translateY(2px); }
+.mini-piano .black.pressed { background: #fd7e14; transform: translateY(2px); }
+.mini-piano .key:focus-visible { outline: 3px solid #0d6efd; outline-offset: 2px; }
+
+/* ===== Lessons page: lesson title extras ===== */
+.lesson-meta { font-size: .8rem; margin-left: .75rem; }
+.accordion-item.done .accordion-button { color: #146c43; }
+.accordion-item.done .accordion-button::after {
+  content: "\2713 Done";
+  background-image: none; width: auto; height: auto;
+  font-size: .85rem; font-weight: 600; color: #146c43;
+}
+
+/* ===== Lessons page: quiz buttons ===== */
+.quiz .btn.correct { background: #198754; border-color: #198754; color: #fff; }
+.quiz .btn.wrong { background: #dc3545; border-color: #dc3545; color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mini-piano .key { transition: none; }
+}
+
+/* ===== Lesson 5: note display, quiz and metronome ===== */
+.note-display {
+  text-align: center; font-size: 2rem; font-weight: 700; color: #0d6efd;
+  min-height: 3rem; margin-bottom: .5rem;
+}
+.metro-beats { display: flex; justify-content: center; gap: 14px; }
+.beat-dot {
+  width: 20px; height: 20px; border-radius: 50%; background: #dee2e6;
+  transition: background .08s;
+}
+.beat-dot.active { background: #0d6efd; }
+.beat-dot:first-child.active { background: #fd7e14; }
+.note-quiz .btn.correct { background: #198754; border-color: #198754; color: #fff; }
+.note-quiz .btn.wrong { background: #dc3545; border-color: #dc3545; color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .beat-dot { transition: none; }
+}
